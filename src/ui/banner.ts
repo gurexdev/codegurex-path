@@ -1,10 +1,9 @@
 export const brandLinks = [
   ['WEB', 'codegurex.com'],
   ['GITHUB', 'github.com/codegurex'],
-  ['LINKEDIN', 'linkedin.com/in/codegurex'],
 ] as const;
 
-const unicodeWordmark = [
+export const unicodeWordmark = [
   ' ██████╗ ██████╗ ██████╗ ███████╗ ██████╗ ██╗   ██╗██████╗ ███████╗██╗  ██╗',
   '██╔════╝██╔═══██╗██╔══██╗██╔════╝██╔════╝ ██║   ██║██╔══██╗██╔════╝╚██╗██╔╝',
   '██║     ██║   ██║██║  ██║█████╗  ██║  ███╗██║   ██║██████╔╝█████╗   ╚███╔╝ ',

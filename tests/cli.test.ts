@@ -22,7 +22,7 @@ describe('built CLI smoke checks', () => {
     expect(readdirSync(dir)).toEqual([]);
   });
   it('renders roadmap, lessons, practice, progress, settings and about offline', () => {
-    for (const args of [['roadmap'], ['learn', 'networking'], ['lesson', 'networking', 'dns'], ['practice', 'networking', 'ip-addresses'], ['progress'], ['settings'], ['about']]) {
+    for (const args of [['roadmap'], ['learn', 'networking'], ['lesson', 'networking', 'dns'], ['practice', 'networking', 'ip-addresses'], ['progress'], ['settings'], ['about'], ['labs'], ['search', 'dns'], ['--lang', 'es', 'lesson', 'future', 'passkeys']]) {
       const result = cli(...args);
       expect(result.status, result.stderr).toBe(0);
       expect(result.stdout.length).toBeGreaterThan(20);
@@ -32,7 +32,7 @@ describe('built CLI smoke checks', () => {
     expect(readdirSync(dir)).toEqual([]);
   });
   it('fails politely on unknown targets, invalid options and non-TTY quiz', () => {
-    for (const args of [['wat'], ['learn', 'cloud'], ['lesson', 'networking', 'missing'], ['quiz', 'linux'], ['--bad-option'], ['start']]) {
+    for (const args of [['wat'], ['learn', 'nope'], ['labs', 'nope'], ['tools', 'nope'], ['review'], ['lesson', 'networking', 'missing'], ['quiz', 'linux'], ['--bad-option'], ['start']]) {
       const result = cli(...args);
       expect(result.status).toBe(1);
       expect(result.stderr).not.toContain('at async');

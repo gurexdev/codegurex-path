@@ -11,7 +11,8 @@ describe('terminal fallbacks', () => {
   });
   it('honors NO_COLOR, ASCII preference and conservative encoding detection', () => {
     expect(capabilities(undefined, { NO_COLOR: '', WT_SESSION: 'test' }, 'win32', true).color).toBe(false);
-    expect(capabilities(undefined, {}, 'win32', true).unicode).toBe(false);
+    expect(capabilities(undefined, {}, 'win32', true, 80, '10.0.19045').unicode).toBe(false);
+    expect(capabilities(undefined, {}, 'win32', true, 80, '10.0.26100').unicode).toBe(true);
     expect(capabilities(undefined, { LANG: 'C' }, 'linux', true).unicode).toBe(false);
     expect(capabilities(undefined, { LANG: 'en_US.UTF-8' }, 'linux', true).unicode).toBe(true);
     expect(capabilities(undefined, { LANG: 'en_US.UTF-8', CODEGUREX_ASCII: '1' }, 'linux', true).unicode).toBe(false);
@@ -24,7 +25,6 @@ describe('terminal fallbacks', () => {
     expect(banner.wordmark.join('\n')).toContain('██████╗');
     expect(banner.product).toBe('P A T H  /  SECURITY LEARNING EXPERIENCE');
     expect(banner.details.join('\n')).toContain('github.com/codegurex');
-    expect(banner.details.join('\n')).toContain('linkedin.com/in/codegurex');
     expect(centerLines(banner.wordmark, 80).every(line => line.length <= 80)).toBe(true);
   });
   it('uses an unboxed compact identity in narrow terminals', () => {

@@ -1,4 +1,5 @@
 import { lessons } from './lesson.js';
+import es from './es/programming.js';
 export default lessons('programming', [
   ['variables-types', 'Variables & Data Types',
     'Variables name values. Numbers, strings, booleans and collections represent different kinds of data. Python and JavaScript enforce type rules at runtime; TypeScript adds compile-time checks for JavaScript.',
@@ -72,4 +73,7 @@ export default lessons('programming', [
     { instruction: 'Run a local JavaScript count of synthetic events. If Python is already installed, an equivalent is: python -c "print([200, 404, 500].count(404))".', commands: { all: 'node -p "[200,404,500].filter(code => code >= 400).length"' }, observation: 'JavaScript prints 2 because it counts all error statuses here; the Python example prints 1 because it counts only 404. Read the contract before comparing outputs.' },
     'What should precede automating a sensitive workflow?', ['Unlimited retries on production', 'Removing documentation', 'Understanding, testing and documenting its effects'], 2,
     'Build and verify the smallest safe workflow before automating it at scale.'],
-]);
+], es, {
+  'json': { en: ['Text', 'Parse', 'Validate', 'Use'], es: ['Texto', 'Leer', 'Validar', 'Usar'] },
+  'http-apis': { en: ['Request', 'Timeout', 'Status', 'Validate'], es: ['Petición', 'Límite', 'Estado', 'Validar'] },
+});

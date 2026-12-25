@@ -1,11 +1,15 @@
 import { Chalk } from 'chalk';
+import { release } from 'node:os';
 import type { State } from '../types/progress.js';
+import { t, tr } from '../i18n/index.js';
 import { brandBanner, centerLines } from './banner.js';
 
-export function capabilities(settings?: State['settings'], env = process.env, platform = process.platform, tty = Boolean(process.stdout.isTTY), columns = process.stdout.columns || 80) {
+// Windows 11 (build 22000+) opens consoles in Windows Terminal without setting WT_SESSION.
+const windows11 = (version: string): boolean => Number(version.split('.')[2] ?? 0) >= 22000;
+export function capabilities(settings?: State['settings'], env = process.env, platform = process.platform, tty = Boolean(process.stdout.isTTY), columns = process.stdout.columns || 80, osRelease = release()) {
   const limited = !tty || env.TERM === 'dumb';
   const unicode = !limited && settings?.unicode !== 'off' && env.CODEGUREX_ASCII !== '1' &&
-    (platform === 'win32' ? Boolean(env.WT_SESSION || env.TERM_PROGRAM) : /utf-?8/i.test(`${env.LC_ALL || env.LC_CTYPE || env.LANG || ''}`));
+    (platform === 'win32' ? Boolean(env.WT_SESSION || env.TERM_PROGRAM) || windows11(osRelease) : /utf-?8/i.test(`${env.LC_ALL || env.LC_CTYPE || env.LANG || ''}`));
   const color = !limited && settings?.color !== 'off' && env.NO_COLOR === undefined;
   return { tty, limited, unicode, color, width: Math.max(1, Math.min(columns, 96)) };
 }
@@ -56,7 +60,7 @@ export class Terminal {
     console.log('\n' + centerLines(banner.wordmark, this.caps.width).map(line => this.colors.blue.bold(line)).join('\n'));
     console.log(this.colors.cyan.bold(centerLines([banner.product], this.caps.width)[0]!));
     console.log('\n' + banner.details.map(line => this.colors.gray(line)).join('\n'));
-    this.line('\nLearn how systems work. Then learn how to secure them.');
-    if (this.caps.width < 50) this.line('Compact view. Widen the terminal for easier reading.');
+    this.line(`\n${t('tagline')}`);
+    if (this.caps.width < 50) this.line(tr('Compact view. Widen the terminal for easier reading.', 'Vista compacta. Agranda la terminal para leer mejor.'));
   }
 }

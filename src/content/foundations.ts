@@ -1,4 +1,5 @@
 import { lessons } from './lesson.js';
+import es from './es/foundations.js';
 export default lessons('foundations', [
   ['computers', 'How Computers Work',
     'A computer executes instructions. The CPU performs calculations, RAM holds active data, and storage retains files after power is removed. Input and output devices connect this work to the outside world.',
@@ -48,4 +49,8 @@ export default lessons('foundations', [
     { instruction: 'Write pseudocode for checking three sample backup records. Use invented filenames; include what happens when a record is missing.', observation: 'A branch handles missing data and a loop avoids copying the same logic three times.' },
     'When is it sensible to automate a process?', ['After understanding and testing its steps', 'Before knowing what it changes', 'Only when it uses security tools'], 0,
     'Understand the process, test failure cases, then automate and document it.'],
-]);
+], es, {
+  'computers': { en: ['Disk', 'RAM', 'CPU', 'Screen'], es: ['Disco', 'RAM', 'CPU', 'Pantalla'] },
+  'operating-systems': { en: ['App', 'System call', 'Kernel', 'Hardware'], es: ['App', 'Llamada', 'Kernel', 'Hardware'] },
+  'internet': { en: ['Browser', 'Router', 'Provider', 'Server'], es: ['Navegador', 'Router', 'Proveedor', 'Servidor'] },
+});
