@@ -1,4 +1,7 @@
-# Contributing to CodeGurex Path
+# Working on CodeGurex Path
+
+CodeGurex Path is not open source: all rights are reserved and external code or content is
+not accepted. Bug reports are welcome in the issues. These notes are for the author.
 
 Build understanding before adding tools. Keep explanations accurate, concise and
 welcoming. Avoid offensive branding, exaggerated claims and instructions to test
