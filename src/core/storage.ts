@@ -1,9 +1,9 @@
-import { mkdir, lstat, open, readFile, rename, unlink } from 'node:fs/promises';
+import { mkdir, lstat, open, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { initialState } from './progress.js';
-import { validateState } from './validation.js';
+import { migrateState, validateState } from './validation.js';
 import type { State } from '../types/progress.js';
 
 export function dataDirectory(platform = process.platform, env = process.env, home = homedir()): string {
@@ -38,7 +38,7 @@ export class Storage {
       if (error instanceof SyntaxError) throw new Error('Saved data is corrupt. It was preserved. Use reset to archive it and start again.');
       throw error;
     }
-    return validateState(value);
+    return validateState(migrateState(value));
   }
 
   private async locked<T>(action: () => Promise<T>): Promise<T> {
@@ -55,6 +55,7 @@ export class Storage {
 
   private async write(state: State): Promise<void> {
     validateState(state);
+    await this.keepOldVersion();
     const temp = join(this.directory, `.state-${randomUUID()}.tmp`);
     const handle = await open(temp, 'wx', 0o600);
     try {
@@ -65,6 +66,14 @@ export class Storage {
       await rename(temp, this.file);
     }
     finally { await unlink(temp).catch(error => { if (!hasCode(error, 'ENOENT')) throw error; }); }
+  }
+
+  /** Keeps one copy of a version 1 file so 0.1.x can still be used after an upgrade. */
+  private async keepOldVersion(): Promise<void> {
+    if (!(await this.inspect(this.file))) return;
+    const text = await readFile(this.file, 'utf8');
+    if (!/"version":\s*1\b/.test(text)) return;
+    await writeFile(join(this.directory, 'state-v1.json'), text, { flag: 'wx', mode: 0o600 }).catch(error => { if (!hasCode(error, 'EEXIST')) throw error; });
   }
 
   async update(change: (state: State) => void): Promise<State> {

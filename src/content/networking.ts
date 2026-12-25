@@ -1,4 +1,5 @@
 import { lessons } from './lesson.js';
+import es from './es/networking.js';
 export default lessons('networking', [
   ['networks', 'Networks, LAN & WAN',
     'A network connects devices so they can exchange data using agreed protocols. A LAN covers a local environment; a WAN connects networks over broader distances. Ownership and trust are separate from physical distance.',
@@ -112,4 +113,11 @@ export default lessons('networking', [
     { instruction: 'Test only your own loopback interface. Windows uses -n; Unix uses -c to bound the number of probes.', commands: { win32: 'ping -n 2 127.0.0.1', linux: 'ping -c 2 127.0.0.1', darwin: 'ping -c 2 127.0.0.1' }, observation: 'A loopback reply tests part of the local IP stack, not Internet reachability or an HTTP service. Missing ping may simply mean the tool is absent.' },
     'Loopback ping succeeds. What can you conclude?', ['Every website works', 'DNS records are correct', 'The local host answered ICMP loopback probes'], 2,
     'Each test has a limited scope; loopback ICMP success does not validate external routes or applications.'],
-]);
+], es, {
+  'mac-arp': { en: ['Host', 'Switch', 'Gateway', 'Internet'], es: ['Equipo', 'Switch', 'Puerta enlace', 'Internet'] },
+  'dns': { en: ['Browser', 'Resolver', 'DNS server', '192.0.2.10'], es: ['Navegador', 'Resolver', 'Servidor DNS', '192.0.2.10'] },
+  'http-https': { en: ['Client', 'Request', 'Server', 'Response'], es: ['Cliente', 'Petición', 'Servidor', 'Respuesta'] },
+  'tls': { en: ['Hello', 'Certificate', 'Shared key', 'Encrypted'], es: ['Saludo', 'Certificado', 'Clave común', 'Cifrado'] },
+  'routing-nat': { en: ['192.168.1.5', 'NAT router', 'Provider', 'Server'], es: ['192.168.1.5', 'Router NAT', 'Proveedor', 'Servidor'] },
+  'network-models': { en: ['Application', 'Transport', 'Internet', 'Link'], es: ['Aplicación', 'Transporte', 'Internet', 'Enlace'] },
+});

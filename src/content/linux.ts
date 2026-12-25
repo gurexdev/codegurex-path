@@ -1,4 +1,5 @@
 import { lessons } from './lesson.js';
+import es from './es/linux.js';
 export default lessons('linux', [
   ['fundamentals', 'Linux Fundamentals',
     'Linux is a kernel used by many distributions. A distribution combines the kernel, system tools and a package ecosystem. A shell is a separate command interpreter, not the kernel itself.',
@@ -88,4 +89,7 @@ export default lessons('linux', [
     { instruction: 'Run the read-only loop in Bash on Linux, macOS or your existing authorized Bash environment.', commands: { linux: 'for name in alpha beta; do printf "%s\\n" "$name"; done', darwin: 'for name in alpha beta; do printf "%s\\n" "$name"; done' }, observation: 'Each iteration prints one value. PowerShell and CMD require different syntax; do not paste Bash into them.' },
     'Why test a script with synthetic inputs first?', ['To avoid understanding it', 'To observe behavior before risking real data', 'To grant it extra privileges'], 1,
     'Synthetic inputs let you examine normal and failure behavior in a controlled setting.'],
-]);
+], es, {
+  'pipes-text': { en: ['cat log', 'grep', 'sort', 'Report'], es: ['cat log', 'grep', 'sort', 'Informe'] },
+  'ssh-logs': { en: ['Client', 'Host key', 'User key', 'Session'], es: ['Cliente', 'Clave host', 'Clave usuario', 'Sesión'] },
+});

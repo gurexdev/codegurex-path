@@ -1,7 +1,7 @@
 {
   "name": "codegurex-path",
-  "version": "0.1.2",
-  "description": "Learn how systems work. Then learn how to secure them.",
+  "version": "0.2.0",
+  "description": "Aprende cómo funcionan los sistemas y a protegerlos: 88 lecciones, laboratorios y simuladores a pantalla completa en tu terminal. Learn how systems work, then how to secure them.",
   "type": "module",
   "bin": {
     "codegurex-path": "dist/index.js"
@@ -27,20 +27,26 @@
   },
   "keywords": [
     "cli",
+    "tui",
+    "terminal",
     "education",
     "cybersecurity",
+    "ciberseguridad",
+    "ai-security",
+    "post-quantum",
     "offline",
+    "spanish",
     "codegurex"
   ],
   "author": "CodeGurex Security",
   "license": "MIT",
-  "homepage": "https://github.com/codegurex/codegurex-path#readme",
+  "homepage": "https://github.com/gurexdev/codegurex-path#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/codegurex/codegurex-path.git"
+    "url": "git+https://github.com/gurexdev/codegurex-path.git"
   },
   "bugs": {
-    "url": "https://github.com/codegurex/codegurex-path/issues"
+    "url": "https://github.com/gurexdev/codegurex-path/issues"
   },
   "publishConfig": {
     "access": "public"

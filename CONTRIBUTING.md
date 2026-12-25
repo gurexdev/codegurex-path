@@ -22,7 +22,8 @@ temporary directory you own. Never run tests against a learner's real progress.
 
 ## Adding lessons
 
-1. Add a lesson in the appropriate `src/content/` catalog using the `LessonSeed` type.
+1. Add a lesson in the appropriate `src/content/` catalog, in Spanish and in English. New
+   catalogs use `bilingual()`; the first four keep their Spanish text in `src/content/es/`.
 2. Keep module and lesson IDs stable, lowercase and hyphenated; saved progress uses them.
 3. Include an explanation, practical motivation, original example, key concepts,
    authorized practice, expected observation and a conceptual question with feedback.
@@ -33,9 +34,10 @@ temporary directory you own. Never run tests against a learner's real progress.
    consider how existing quiz records and schema versions will migrate; do not silently
    discard user state.
 
-Keep content outside UI components. Translate text through locale catalogs without
-translating stable IDs. The future i18n work must finish extracting command/help copy
-and add a locale-aware content loader before offering another language in settings.
+Keep content outside UI components and never translate stable IDs. Question choices must
+have the same order in both languages; validation checks that the counts match. Labs live
+in `src/labs/missions.ts`: each one needs a solution in both languages in
+`tests/labs.test.ts`. The tests also check that every question fits in a 60x20 window.
 
 ## Code and pull requests
 

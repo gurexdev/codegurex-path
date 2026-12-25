@@ -15,7 +15,7 @@ describe('progress and navigation', () => {
     module.lessons.forEach(l => completeLesson(state, l));
     expect(state.completedModules).toEqual(['foundations']);
     expect(percentage(state, module.lessons)).toBe(100);
-    expect(percentage(state)).toBe(15);
+    expect(percentage(state)).toBe(7);
     expect(percentage(state, [])).toBe(0);
     expect(validateState(state)).toEqual(state);
   });
@@ -36,7 +36,7 @@ describe('progress and navigation', () => {
   });
   it('rejects incompatible, inconsistent or fabricated persisted values', () => {
     const state = initialState();
-    for (const patch of [{ version: 2 }, { xp: 999 }, { completedLessons: ['no/such'] }, { currentModule: 'linux' }, { settings: { locale: 'es' } }, { quizScores: { '__proto__': null, unknown: {} } }]) {
+    for (const patch of [{ version: 3 }, { xp: 999 }, { completedLessons: ['no/such'] }, { currentModule: 'linux' }, { settings: { locale: 'fr' } }, { completedLabs: ['nope'] }, { review: { 'foundations/logic': { box: 99, due: '2026-01-01T00:00:00Z' } } }, { quizScores: { '__proto__': null, unknown: {} } }]) {
       expect(() => validateState({ ...state, ...patch })).toThrow('invalid');
     }
     expect(() => validateState(null)).toThrow();

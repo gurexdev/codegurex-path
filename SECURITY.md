@@ -1,7 +1,7 @@
 # Security policy
 
-CodeGurex Path 0.1.x is the initial supported development line. No public release or
-guaranteed response-time commitment is implied by this repository.
+CodeGurex Path 0.2.x is the supported line. No guaranteed response time is implied by
+this repository.
 
 ## Report a vulnerability
 
@@ -20,6 +20,8 @@ reports privately, prepare a fix and coordinate disclosure with the reporter.
 
 - No telemetry, network requests, remote backend, credential prompts or remote code.
 - No automatic shell commands, package installs, scans or firewall changes at runtime.
+- Labs run in a simulated in-memory terminal: they never read or change real files or
+  processes.
 - Practices are printed instructions for owned or expressly authorized environments.
 - Normal errors use concise messages without stack traces.
 - Saved state is bounded and validated, and unknown versions are rejected.

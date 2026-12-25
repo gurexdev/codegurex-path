@@ -1,6 +1,6 @@
 import { createInterface } from 'node:readline/promises';
 import type { Terminal } from './terminal.js';
-import { t } from '../i18n/index.js';
+import { t, tr } from '../i18n/index.js';
 
 export class Cancelled extends Error {}
 export function requireInteractive(): void {
@@ -32,10 +32,10 @@ export async function choose(message: string, choices: Choice[], ui: Terminal): 
   ui.line(message);
   choices.forEach((c, index) => ui.line(`${index + 1}. ${c.name}`));
   while (true) {
-    const value = await askText('Number (or q to exit)', ui);
+    const value = await askText(tr('Number (or q to exit)', 'Número (o q para salir)'), ui);
     if (value.trim().toLowerCase() === 'q') throw new Cancelled();
     const index = Number(value) - 1;
     if (Number.isInteger(index) && choices[index]) return choices[index].value;
-    ui.line(`Choose a number from 1 to ${choices.length}.`);
+    ui.line(tr(`Choose a number from 1 to ${choices.length}.`, `Elige un número del 1 al ${choices.length}.`));
   }
 }
