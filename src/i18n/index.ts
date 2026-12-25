@@ -6,7 +6,8 @@ const catalogs: Record<Locale, Record<MessageKey, string>> = { en, es };
 let current: Locale = 'en';
 let forced: Locale | undefined;
 
-export function detectLocale(env = process.env, system = Intl.DateTimeFormat().resolvedOptions().locale): Locale {
+// navigator.language avoids Intl.DateTimeFormat, which can take seconds on a cold Windows start.
+export function detectLocale(env = process.env, system = navigator.language): Locale {
   const value = env.LC_ALL || env.LC_MESSAGES || env.LANG || '';
   return /^es/i.test(/^(c|posix)?([._-]|$)/i.test(value) ? system : value) ? 'es' : 'en';
 }
