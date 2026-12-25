@@ -215,7 +215,7 @@ export class AboutView implements View {
       ...paragraph(tr('A free and open learning path by CodeGurex. Understand how systems work before protecting them.', 'Una ruta de aprendizaje libre y abierta de CodeGurex. Entiende cómo funcionan los sistemas antes de protegerlos.'), width, theme.white, true), { text: '' },
       ...paragraph(tr('Build before attacking.\nUnderstand the protocol, not only the tool.\nAutomate what you understand.\nPractice only in authorized environments.\nDocument everything.\nSecurity is engineering.', 'Construye antes de atacar.\nEntiende el protocolo, no solo la herramienta.\nAutomatiza lo que entiendes.\nPractica solo en entornos autorizados.\nDocumenta todo.\nLa seguridad es ingeniería.').split('\n').map(line => `• ${line}`).join('\n'), width, theme.soft), { text: '' },
       ...paragraph(tr('Works offline. No account, no tracking. Your progress stays on this computer.', 'Funciona sin conexión. Sin cuenta ni rastreo. Tu progreso se queda en esta computadora.'), width, theme.accent), { text: '' },
-      { text: 'codegurex.com', color: theme.bright, bold: true }, { text: 'github.com/codegurex/codegurex-path', color: theme.muted },
+      { text: 'codegurex.com', color: theme.bright, bold: true }, { text: 'github.com/gurexdev/codegurex-path', color: theme.muted },
     ];
     scrollable(screen, lines, x, 3, width, screen.height - 5, 0);
     footer(screen, [['Esc', t('back')]]);

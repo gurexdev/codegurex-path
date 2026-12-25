@@ -1,6 +1,6 @@
 export const brandLinks = [
   ['WEB', 'codegurex.com'],
-  ['GITHUB', 'github.com/codegurex'],
+  ['GITHUB', 'github.com/gurexdev'],
 ] as const;
 
 export const unicodeWordmark = [

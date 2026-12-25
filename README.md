@@ -7,7 +7,7 @@
 npx codegurex-path
 ```
 
-![CodeGurex Path a pantalla completa](https://raw.githubusercontent.com/codegurex/codegurex-path/main/docs/demo.gif)
+![CodeGurex Path a pantalla completa](https://raw.githubusercontent.com/gurexdev/codegurex-path/main/docs/demo.gif)
 
 Una ruta de ciberseguridad que se abre a pantalla completa en tu terminal. Libre, en
 español e inglés, sin cuenta, sin rastreo y sin conexión después de instalarla.
@@ -19,9 +19,9 @@ español e inglés, sin cuenta, sin rastreo y sin conexión después de instalar
 | **4 simuladores** | Subredes, efecto avalancha del hash, TLS 1.3 poscuántico y ataque a un agente de IA |
 | **Repaso inteligente** | Te vuelve a preguntar justo antes de que se te olvide |
 
-![Mapa de la ruta](https://raw.githubusercontent.com/codegurex/codegurex-path/main/docs/map.png)
-![Laboratorio con terminal simulada](https://raw.githubusercontent.com/codegurex/codegurex-path/main/docs/lab.png)
-![Simulador de ataque a un agente de IA](https://raw.githubusercontent.com/codegurex/codegurex-path/main/docs/agent.png)
+![Mapa de la ruta](https://raw.githubusercontent.com/gurexdev/codegurex-path/main/docs/map.png)
+![Laboratorio con terminal simulada](https://raw.githubusercontent.com/gurexdev/codegurex-path/main/docs/lab.png)
+![Simulador de ataque a un agente de IA](https://raw.githubusercontent.com/gurexdev/codegurex-path/main/docs/agent.png)
 
 ## Requisitos
 

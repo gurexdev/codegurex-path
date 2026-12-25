@@ -40,13 +40,13 @@
   ],
   "author": "CodeGurex Security",
   "license": "MIT",
-  "homepage": "https://github.com/codegurex/codegurex-path#readme",
+  "homepage": "https://github.com/gurexdev/codegurex-path#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/codegurex/codegurex-path.git"
+    "url": "git+https://github.com/gurexdev/codegurex-path.git"
   },
   "bugs": {
-    "url": "https://github.com/codegurex/codegurex-path/issues"
+    "url": "https://github.com/gurexdev/codegurex-path/issues"
   },
   "publishConfig": {
     "access": "public"

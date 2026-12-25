@@ -33,7 +33,7 @@ export function progress({ ui, state }: Context): void {
 }
 export function about({ ui }: Context): void {
   ui.title(t('about').toUpperCase());
-  ui.line(tr('An open learning project by CodeGurex.\nHelp people understand how modern systems work before teaching them how to secure them.', 'Un proyecto de aprendizaje abierto de CodeGurex.\nAyuda a entender cómo funcionan los sistemas modernos antes de enseñar a protegerlos.') + '\n\nWeb: codegurex.com\nGitHub: github.com/codegurex/codegurex-path');
+  ui.line(tr('An open learning project by CodeGurex.\nHelp people understand how modern systems work before teaching them how to secure them.', 'Un proyecto de aprendizaje abierto de CodeGurex.\nAyuda a entender cómo funcionan los sistemas modernos antes de enseñar a protegerlos.') + '\n\nWeb: codegurex.com\nGitHub: github.com/gurexdev/codegurex-path');
   ui.section(tr('OUR PHILOSOPHY', 'NUESTRA FILOSOFÍA'), tr('Learn how systems work before trying to break them.\nBuild before attacking.\nUnderstand the protocol, not only the tool.\nAutomate what you understand.\nPractice only in authorized environments.\nDocument everything.\nSecurity is engineering.', 'Aprende cómo funcionan los sistemas antes de intentar romperlos.\nConstruye antes de atacar.\nEntiende el protocolo, no solo la herramienta.\nAutomatiza lo que entiendes.\nPractica solo en entornos autorizados.\nDocumenta todo.\nLa seguridad es ingeniería.'));
 }
 export function practice(ctx: Context, lesson: Lesson): void {

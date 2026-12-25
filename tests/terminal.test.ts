@@ -24,7 +24,7 @@ describe('terminal fallbacks', () => {
     const banner = brandBanner(80, true);
     expect(banner.wordmark.join('\n')).toContain('██████╗');
     expect(banner.product).toBe('P A T H  /  SECURITY LEARNING EXPERIENCE');
-    expect(banner.details.join('\n')).toContain('github.com/codegurex');
+    expect(banner.details.join('\n')).toContain('github.com/gurexdev');
     expect(centerLines(banner.wordmark, 80).every(line => line.length <= 80)).toBe(true);
   });
   it('uses an unboxed compact identity in narrow terminals', () => {
