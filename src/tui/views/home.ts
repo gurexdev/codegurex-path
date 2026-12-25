@@ -187,10 +187,10 @@ export class AboutView implements View {
     header(screen, this.app, t('about'));
     const width = Math.min(screen.width - 6, 76), x = Math.floor((screen.width - width) / 2);
     const lines = [
-      ...paragraph(tr('A free and open learning path by CodeGurex. Understand how systems work before protecting them.', 'Una ruta de aprendizaje libre y abierta de CodeGurex. Entiende cómo funcionan los sistemas antes de protegerlos.'), width, theme.white, true), { text: '' },
+      ...paragraph(tr('A free learning path by CodeGurex. Understand how systems work before protecting them.', 'Una ruta de aprendizaje gratuita de CodeGurex. Entiende cómo funcionan los sistemas antes de protegerlos.'), width, theme.white, true), { text: '' },
       ...paragraph(tr('Build before attacking.\nUnderstand the protocol, not only the tool.\nAutomate what you understand.\nPractice only in authorized environments.\nDocument everything.\nSecurity is engineering.', 'Construye antes de atacar.\nEntiende el protocolo, no solo la herramienta.\nAutomatiza lo que entiendes.\nPractica solo en entornos autorizados.\nDocumenta todo.\nLa seguridad es ingeniería.').split('\n').map(line => `• ${line}`).join('\n'), width, theme.soft), { text: '' },
       ...paragraph(tr('Works offline. No account, no tracking. Your progress stays on this computer.', 'Funciona sin conexión. Sin cuenta ni rastreo. Tu progreso se queda en esta computadora.'), width, theme.soft), { text: '' },
-      { text: 'codegurex.com', color: theme.white, bold: true }, { text: 'github.com/gurexdev/codegurex-path', color: theme.muted },
+      { text: 'codegurex.com', color: theme.white, bold: true }, { text: tr('© 2026 CodeGurex. All rights reserved.', '© 2026 CodeGurex. Todos los derechos reservados.'), color: theme.muted },
     ];
     scrollable(screen, lines, x, 3, width, screen.height - 5, 0);
     footer(screen, [['Esc', t('back')]]);

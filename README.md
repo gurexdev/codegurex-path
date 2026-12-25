@@ -9,7 +9,7 @@ npx codegurex-path
 
 ![CodeGurex Path a pantalla completa](https://raw.githubusercontent.com/gurexdev/codegurex-path/main/docs/demo.gif)
 
-Una ruta de ciberseguridad que se abre a pantalla completa en tu terminal. Libre, en
+Una ruta de ciberseguridad que se abre a pantalla completa en tu terminal. Gratis, en
 español e inglés, sin cuenta, sin rastreo y sin conexión después de instalarla.
 
 | | |
@@ -89,6 +89,12 @@ solo `state.lock`.
 Practica solo en equipos tuyos o con autorización. La aplicación no ejecuta los ejercicios,
 no escanea redes, no pide credenciales y no hace conexiones a Internet.
 
+## Licencia
+
+© 2026 CodeGurex. **Todos los derechos reservados.** Puedes instalarla y usarla gratis para
+aprender o enseñar. No puedes modificarla, copiarla, redistribuirla ni venderla sin permiso
+escrito. Lee la [licencia completa](LICENSE).
+
 ---
 
 ## English
@@ -108,7 +114,15 @@ Full screen needs 256 colors and at least 60x20. Smaller or limited terminals, a
 `codegurex-path --help` describes each one in English. Progress stays on your computer;
 progress from 0.1 is kept. Only practice on systems you own or are authorized to test.
 
+### License
+
+© 2026 CodeGurex. **All rights reserved.** You may install and use it free of charge to learn
+or teach. You may not modify, copy, redistribute or sell it without written permission. Read
+the [full license](LICENSE).
+
 ## Development
+
+Notes for the author. External contributions are not accepted.
 
 ```sh
 npm ci
@@ -130,4 +144,4 @@ Strict TypeScript with three runtime dependencies: Commander, Inquirer and Chalk
 full-screen engine is our own. The globe uses land outlines from
 [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). [MIT License](LICENSE).
+See also [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

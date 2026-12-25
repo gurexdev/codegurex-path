@@ -1,6 +1,6 @@
 {
   "name": "codegurex-path",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Aprende cómo funcionan los sistemas y a protegerlos: 88 lecciones, laboratorios y simuladores a pantalla completa en tu terminal. Learn how systems work, then how to secure them.",
   "type": "module",
   "bin": {
@@ -10,7 +10,6 @@
     "dist",
     "README.md",
     "LICENSE",
-    "CONTRIBUTING.md",
     "SECURITY.md"
   ],
   "engines": {
@@ -39,7 +38,7 @@
     "codegurex"
   ],
   "author": "CodeGurex Security",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/gurexdev/codegurex-path#readme",
   "repository": {
     "type": "git",
