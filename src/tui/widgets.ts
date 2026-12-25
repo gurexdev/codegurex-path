@@ -4,33 +4,32 @@ import { lessonKey } from '../core/curriculum.js';
 import { wrap } from '../ui/terminal.js';
 import type { Lesson } from '../types/curriculum.js';
 import type { App, Key } from './app.js';
-import type { Screen } from './screen.js';
-import { gradient, mix, noise, theme } from './theme.js';
+import { Pixels, type Screen } from './screen.js';
+import { theme } from './theme.js';
 
 export interface Line { text: string; color?: number; bold?: boolean }
 export const paragraph = (text: string, width: number, color: number = theme.text, bold = false): Line[] =>
   wrap(text, width).split('\n').map(line => ({ text: line, color, bold }));
 
-export function brand(screen: Screen, x: number, y: number, text: string, time = -1): void {
-  const glyphs = [...text];
-  const shine = time < 0 ? -1 : (time * 0.35) % 2.2 - 0.2;
-  glyphs.forEach((glyph, i) => screen.put(x + i, y, glyph, gradient(i / glyphs.length, shine), { bold: true }));
-}
-export function stars(screen: Screen, time: number): void {
-  for (let y = 0; y < screen.height; y++) for (let x = 0; x < screen.width; x++) {
-    const seed = noise(x * 3, y * 7);
-    if (seed > 0.985) screen.put(x, y, seed > 0.997 ? '•' : '·', mix(theme.bg, theme.soft, 0.25 + 0.35 * (1 + Math.sin(time * 1.6 + seed * 9000)) / 2));
-  }
+// Five-by-five pixel letters for the name on the home screen.
+const letters: Record<string, string> = {
+  C: '11111100001000010000 11111', O: '11111100011000110001 11111', D: '11110100011000110001 11110', E: '11111100001111010000 11111',
+  G: '11111100001001110001 11111', U: '10001100011000110001 11111', R: '11111100011111110010 10001', X: '10001010100010001010 10001',
+};
+export const NAME_WIDTH = 9 * 6 - 1;
+/** Draws CODEGUREX in solid blocks, three rows tall. */
+export function wordmark(screen: Screen, x: number, y: number): void {
+  const pixels = new Pixels(NAME_WIDTH, 6);
+  [...'CODEGUREX'].forEach((letter, i) => [...letters[letter]!.replace(' ', '')].forEach((bit, n) => { if (bit === '1') pixels.set(i * 6 + n % 5, Math.floor(n / 5), theme.white); }));
+  screen.blit(pixels, x, y);
 }
 export function header(screen: Screen, app: App, crumb: string): void {
-  screen.text(2, 0, '◢◣', theme.bright, { bold: true });
-  brand(screen, 5, 0, 'CODEGUREX PATH');
+  const at = screen.text(2, 0, 'CodeGurex Path', theme.white, { bold: true });
   const { number, name } = level(app.state.xp);
   const right = `${tr('Lv', 'Nv')} ${number} ${name[getLocale()]}  ${app.state.xp} XP`;
   const start = screen.width - right.length - 2;
-  screen.text(start, 0, right, theme.accent, { bold: true });
-  if (crumb) screen.text(20, 0, `/ ${crumb}`, theme.muted, { max: Math.max(0, start - 22) });
-  for (let x = 0; x < screen.width; x++) screen.put(x, 1, '─', mix(theme.accent, theme.bg, x / screen.width));
+  screen.text(start, 0, right, theme.muted);
+  if (crumb) screen.text(at + 2, 0, crumb, theme.muted, { max: Math.max(0, start - at - 4) });
 }
 export function footer(screen: Screen, keys: [key: string, label: string][]): void {
   let x = 2;
@@ -38,8 +37,8 @@ export function footer(screen: Screen, keys: [key: string, label: string][]): vo
   screen.fill(0, y, screen.width, 1, theme.bg);
   for (const [key, label] of keys) {
     if (x + key.length + label.length + 3 > screen.width) break;
-    x = screen.text(x, y, key, theme.bright, { bold: true }) + 1;
-    x = screen.text(x, y, label, theme.muted) + 3;
+    x = screen.text(x, y, key, theme.soft) + 1;
+    x = screen.text(x, y, label, theme.faint) + 3;
   }
 }
 /** Draws lines with a scroll offset and returns the largest valid offset. */
@@ -50,49 +49,25 @@ export function scrollable(screen: Screen, lines: Line[], x: number, y: number, 
   if (max) for (let i = 0; i < height; i++) {
     const size = Math.max(1, Math.round(height * height / lines.length));
     const top = Math.round((height - size) * from / max);
-    screen.put(x + width + 1, y + i, '│', i >= top && i < top + size ? theme.accent : theme.line);
+    screen.put(x + width + 1, y + i, '·', i >= top && i < top + size ? theme.muted : theme.line);
   }
   return max;
 }
-/** Animated diagram: a pulse travels through the steps. Returns the rows used. */
+/** Diagram on one line: a dot travels through the steps. Returns the rows used. */
 export function flow(screen: Screen, steps: string[], x: number, y: number, width: number, time: number): number {
-  const gap = 4;
-  const box = Math.min(20, Math.floor((width - gap * (steps.length - 1)) / steps.length));
-  const cycle = (time * 1.1) % (steps.length + 0.6);
-  const active = Math.floor(cycle);
-  if (steps.some(step => step.length > box - 2)) {
-    let col = x;
-    steps.forEach((step, i) => {
-      if (col + step.length > x + width) return;
-      col = screen.text(col, y, step, i === active ? theme.white : theme.accent, { bold: i === active });
-      if (i < steps.length - 1) col = screen.text(col, y, ' → ', theme.faint);
-    });
-    return 1;
-  }
-  const total = box * steps.length + gap * (steps.length - 1);
-  const left = x + Math.floor((width - total) / 2);
+  const cycle = (time * 0.9) % (steps.length + 0.6), active = Math.floor(cycle);
+  const room = width - steps.join('').length;
+  const gap = Math.min(12, Math.floor(room / Math.max(1, steps.length - 1)));
+  let col = x;
   steps.forEach((step, i) => {
-    const bx = left + i * (box + gap);
     const on = i === active;
-    screen.box(bx, y, box, 3, on ? theme.bright : theme.deep, on ? 0x123f4a : theme.panel);
-    screen.center(y + 1, step, on ? theme.white : theme.soft, { bg: on ? 0x123f4a : theme.panel, bold: on }, bx + 1, box - 2);
+    col = screen.text(col, y, step, on ? theme.white : theme.muted, { bold: on });
     if (i === steps.length - 1) return;
-    const dot = on ? Math.floor((cycle - active) * gap) : -1;
-    for (let c = 0; c < gap; c++) screen.put(bx + box + c, y + 1, c === dot ? '●' : c === gap - 1 ? '▸' : '─', c === dot ? theme.warn : i < active ? theme.accent : theme.faint);
+    const line = gap - 2, dot = on ? Math.floor((cycle - active) * line) : -1;
+    for (let c = 0; c < line; c++) screen.put(col + 1 + c, y, c === dot ? '●' : '─', c === dot ? theme.blue : theme.line);
+    col += gap;
   });
-  return 3;
-}
-/** A short burst of particles that celebrates an achievement. */
-export function burst(screen: Screen, x: number, y: number, age: number): void {
-  if (age < 0 || age > 1.3) return;
-  for (let i = 0; i < 70; i++) {
-    const angle = noise(i, 1) * Math.PI * 2, speed = 8 + noise(i, 2) * 30;
-    const px = Math.round(x + Math.cos(angle) * speed * age), py = Math.round(y + Math.sin(angle) * speed * 0.45 * age + age * age * 4);
-    if (py < 2 || py >= screen.height - 1 || px < 2 || px >= screen.width - 2) continue;
-    // Sparks stay out of the text, including the spaces between words.
-    if (![-2, -1, 0, 1, 2].every(offset => screen.isEmpty(px + offset, py))) continue;
-    screen.put(px, py, '•·*+'[i % 4]!, mix([theme.bright, theme.warn, theme.violet, theme.good][i % 4]!, theme.bg, age / 1.3));
-  }
+  return 1;
 }
 export function move(index: number, key: Key, length: number): number {
   if (!length) return 0;
@@ -110,13 +85,13 @@ export function menu(screen: Screen, items: MenuItem[], selected: number, x: num
   const from = Math.max(0, Math.min(items.length - height, selected - Math.floor(height / 2)));
   items.slice(from, from + height).forEach((item, i) => {
     const on = from + i === selected, row = y + i;
-    if (on) { screen.fill(x, row, width, 1, theme.raised); screen.put(x, row, '▌', theme.bright, { bg: theme.raised }); }
-    const style = { bg: on ? theme.raised : theme.bg, bold: on };
+    if (on) screen.fill(x, row, width, 1, theme.blue);
+    const style = { bg: on ? theme.blue : theme.bg, bold: on };
     const note = item.note ?? '';
-    if (item.mark) screen.text(x + 2, row, item.mark, item.color ?? theme.muted, style);
+    if (item.mark) screen.text(x + 2, row, item.mark, on ? theme.white : item.color ?? theme.muted, style);
     const start = x + (item.mark === undefined ? 2 : 4);
     screen.text(start, row, item.label, on ? theme.white : theme.soft, { ...style, max: Math.max(1, x + width - start - (note ? note.length + 2 : 1)) });
-    if (note) screen.text(x + width - note.length - 1, row, note, on ? theme.bright : theme.faint, style);
+    if (note) screen.text(x + width - note.length - 1, row, note, on ? theme.white : theme.faint, style);
   });
 }
 
@@ -160,11 +135,11 @@ export class QuestionCard {
       const on = i === this.selected;
       const right = this.answered !== undefined && choice === question.answer && this.correct;
       const wrong = this.answered === choice && !this.correct;
-      const color = right ? theme.good : wrong ? theme.bad : on ? theme.bright : theme.line;
-      const bg = right ? 0x123d36 : wrong ? 0x42242f : on ? theme.raised : theme.panel;
-      screen.fill(x, row, width, lines.length, bg);
-      lines.forEach((line, n) => { screen.put(x, row + n, '▌', color, { bg }); screen.text(x + 6, row + n, line, on || right ? theme.white : theme.soft, { bg, bold: on }); });
-      screen.text(x + 2, row, right ? '✓' : wrong ? '×' : String(i + 1), right || wrong ? color : theme.accent, { bg, bold: true });
+      const picked = on && this.answered === undefined, bg = picked ? theme.blue : theme.bg;
+      if (picked) screen.fill(x, row, width, lines.length, bg);
+      const tone = right ? theme.good : wrong ? theme.bad : picked ? theme.white : theme.faint;
+      lines.forEach((line, n) => screen.text(x + 5, row + n, line, picked || right || wrong ? theme.white : theme.soft, { bg, bold: picked || right }));
+      screen.text(x + 2, row, right ? '✓' : wrong ? '×' : String(i + 1), tone, { bg, bold: true });
       row += lines.length + gap;
     });
     for (const line of feedback) screen.text(x, row++, line, this.correct ? theme.good : theme.bad);

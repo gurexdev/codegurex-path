@@ -20,7 +20,7 @@ export const MIN_WIDTH = 60;
 export const MIN_HEIGHT = 20;
 const FRAME = 50;
 const IDLE = 90_000;
-const DECODE = 0.35;
+const FADE = 0.25;
 
 export class App {
   private stack: View[] = [];
@@ -89,7 +89,7 @@ export class App {
         this.timer = setInterval(() => {
           const view = this.stack.at(-1);
           const active = Date.now() - this.lastKey < IDLE;
-          if (!this.blocked && view && this.motion && ((view.animated && active) || this.age < DECODE + 0.1)) this.render();
+          if (!this.blocked && view && this.motion && ((view.animated && active) || this.age < FADE + 0.1)) this.render();
         }, FRAME);
       });
     } finally {
@@ -115,14 +115,14 @@ export class App {
     screen.clear();
     if (screen.width < MIN_WIDTH || screen.height < MIN_HEIGHT) {
       const middle = Math.floor(screen.height / 2);
-      screen.center(middle - 1, 'CODEGUREX PATH', theme.bright, { bold: true });
+      screen.center(middle - 1, 'CodeGurex Path', theme.white, { bold: true });
       screen.center(middle, tr(`Enlarge the window to ${MIN_WIDTH}x${MIN_HEIGHT}`, `Agranda la ventana a ${MIN_WIDTH}x${MIN_HEIGHT}`), theme.soft);
       screen.center(middle + 1, `${screen.width}x${screen.height}`, theme.muted);
       return screen;
     }
     this.stack.at(-1)?.draw(screen, time);
-    if (this.notice) { screen.fill(0, screen.height - 1, screen.width, 1, 0x4a1f2a); screen.text(1, screen.height - 1, this.notice, theme.white, { bg: 0x4a1f2a, max: screen.width - 2 }); }
-    if (this.motion && this.age < DECODE) screen.decode(this.age / DECODE, Math.floor(time * 20));
+    if (this.notice) { screen.fill(0, screen.height - 1, screen.width, 1, theme.bad); screen.text(1, screen.height - 1, this.notice, theme.white, { bg: theme.bad, max: screen.width - 2 }); }
+    if (this.motion && this.age < FADE) screen.fade(this.age / FADE);
     return screen;
   }
   render(): void {

@@ -1,17 +1,14 @@
-import { mix, noise, theme } from './theme.js';
+import { mix, theme } from './theme.js';
 
 export interface Style { bg?: number; bold?: boolean; underline?: boolean }
 export interface ScreenOptions { unicode: boolean; depth: 8 | 24 }
 
 // Every non-ASCII glyph the interface draws has a one-cell ASCII stand-in.
 const asciiGlyphs: Record<string, string> = {
-  '─': '-', '│': '|', '╭': '+', '╮': '+', '╰': '+', '╯': '+', '├': '+', '┤': '+', '━': '=', '┃': '|',
-  '█': '#', '▀': '#', '▄': '#', '░': '.', '▌': '|', '·': '.', '•': '*', '●': '*', '○': 'o', '◆': '*',
-  '◇': 'o', '◢': '/', '◣': '\\', '▸': '>', '▾': 'v', '▴': '^', '←': '<', '→': '>', '↑': '^', '↓': 'v', '✓': 'x',
-  '×': 'x', '…': '.', '╗': '+', '╔': '+', '╝': '+', '╚': '+', '═': '=', '║': '|',
+  '─': '-', '━': '=', '█': '#', '▀': '#', '▄': '#', '·': '.', '•': '*', '●': '*', '○': 'o', '▸': '>',
+  '←': '<', '→': '>', '↑': '^', '↓': 'v', '✓': 'x', '×': 'x', '…': '.',
 };
 export const toAscii = (glyph: string): string => asciiGlyphs[glyph] ?? glyph;
-const scramble = '01<>/\\|=+*#%&$?{}[]';
 
 /** Off-screen pixels, two per character cell. -1 is transparent. */
 export class Pixels {
@@ -69,19 +66,12 @@ export class Screen {
   fill(x: number, y: number, width: number, height: number, bg: number): void {
     for (let row = y; row < y + height; row++) for (let col = x; col < x + width; col++) this.put(col, row, ' ', theme.text, { bg });
   }
-  box(x: number, y: number, width: number, height: number, color: number = theme.line, bg?: number, title = ''): void {
-    if (width < 2 || height < 2) return;
-    if (bg !== undefined) this.fill(x, y, width, height, bg);
-    const style: Style = bg === undefined ? {} : { bg };
-    for (let col = x + 1; col < x + width - 1; col++) { this.put(col, y, '─', color, style); this.put(col, y + height - 1, '─', color, style); }
-    for (let row = y + 1; row < y + height - 1; row++) { this.put(x, row, '│', color, style); this.put(x + width - 1, row, '│', color, style); }
-    this.put(x, y, '╭', color, style); this.put(x + width - 1, y, '╮', color, style);
-    this.put(x, y + height - 1, '╰', color, style); this.put(x + width - 1, y + height - 1, '╯', color, style);
-    if (title) this.text(x + 2, y, ` ${title} `, color === theme.line || color === theme.deep ? theme.accent : color, { ...style, bold: true, max: width - 4 });
+  rule(x: number, y: number, width: number, color: number = theme.line): void {
+    for (let i = 0; i < width; i++) this.put(x + i, y, '─', color);
   }
-  bar(x: number, y: number, width: number, ratio: number, color: number = theme.accent): void {
+  bar(x: number, y: number, width: number, ratio: number, color: number = theme.blue): void {
     const filled = ratio <= 0 ? 0 : Math.max(1, Math.round(width * Math.min(1, ratio)));
-    for (let i = 0; i < width; i++) this.put(x + i, y, '━', i < filled ? mix(theme.deep, color, (i + 1) / filled) : theme.line);
+    for (let i = 0; i < width; i++) this.put(x + i, y, i < filled ? '━' : '─', i < filled ? color : theme.line);
   }
   /** Paints pixels as half blocks; ASCII terminals get one shaded character per cell. */
   blit(pixels: Pixels, x: number, y: number): void {
@@ -102,16 +92,27 @@ export class Screen {
       }
     }
   }
-  /** Decoding effect used between views; progress runs from 0 to 1. */
-  decode(progress: number, seed: number): void {
-    for (let i = 0; i < this.chars.length; i++) {
-      if (this.chars[i] === ' ' || this.chars[i] === '▀' || this.chars[i] === '▄') continue;
-      const x = i % this.width, y = Math.floor(i / this.width);
-      if (noise(x, y) * 0.7 + (x / this.width) * 0.3 > progress) {
-        this.chars[i] = scramble[Math.floor(noise(x + seed, y) * scramble.length)]!;
-        this.fg[i] = mix(theme.deep, theme.bright, noise(x, y + seed));
+  /** Paints pixels as braille dots, eight per cell, for fine shapes on a plain background. */
+  dots(pixels: Pixels, x: number, y: number): void {
+    const bits = [[0x01, 0x08], [0x02, 0x10], [0x04, 0x20], [0x40, 0x80]];
+    for (let row = 0; row * 4 < pixels.height; row++) for (let col = 0; col * 2 < pixels.width; col++) {
+      let pattern = 0, color = -1;
+      for (let dy = 0; dy < 4; dy++) for (let dx = 0; dx < 2; dx++) {
+        const px = col * 2 + dx, py = row * 4 + dy;
+        const dot = px < pixels.width && py < pixels.height ? pixels.get(px, py) : -1;
+        if (dot < 0) continue;
+        // A cell has one color, so a blue line hides the gray dots next to it and stays thin.
+        if (dot === theme.blue && color !== theme.blue) pattern = 0;
+        if (color === theme.blue && dot !== theme.blue) continue;
+        pattern |= bits[dy]![dx]!;
+        color = dot === theme.blue ? dot : Math.max(color, dot);
       }
+      if (pattern) this.put(x + col, y + row, String.fromCharCode(0x2800 + pattern), color);
     }
+  }
+  /** Fades the text in from the background; progress runs from 0 to 1. */
+  fade(progress: number): void {
+    for (let i = 0; i < this.fg.length; i++) this.fg[i] = mix(this.bg[i]!, this.fg[i]!, progress);
   }
   /** Plain text of the frame, used by tests and screenshots. */
   toLines(): string[] {

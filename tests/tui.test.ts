@@ -50,10 +50,10 @@ describe('screen', () => {
   it('cuts long text and maps glyphs to ASCII', () => {
     const screen = new Screen(12, 3, { unicode: false, depth: 8 });
     screen.text(0, 0, 'abcdefghijklmnop');
-    screen.box(0, 1, 12, 2);
+    screen.bar(0, 1, 12, 0.5);
     const out = screen.toLines();
     expect(out[0]).toBe('abcdefghijk.');
-    expect(out[1]).toBe('+----------+');
+    expect(out[1]).toBe('======------');
     expect(screen.flush()).toMatch(/38;5;\d+/);
   });
   it('knows where the continents are', () => {
@@ -71,7 +71,7 @@ describe('views', () => {
     for (const locale of ['en', 'es'] as const) { setLocale(locale); for (const view of views) for (const [w, h] of sizes) for (const unicode of [true, false]) {
       const text = draw(view, w, h, unicode);
       expect(text.trim().length).toBeGreaterThan(40);
-      if (!unicode) expect(text).not.toMatch(/[\u2190-\u25ff]/);
+      if (!unicode) expect(text).not.toMatch(/[\u2190-\u28ff]/);
     } }
   });
   it('fits every question and its feedback in the smallest window', () => {
@@ -139,7 +139,7 @@ describe('learning flow', () => {
     await type(view, 'restart');
     await type(view, 'kill 4242');
     expect(await ctx.storage.read()).toMatchObject({ completedLabs: ['runaway-process'], xp: 25 });
-    expect(draw(view)).toContain('ACCOMPLISHED');
+    expect(draw(view)).toContain('accomplished');
   });
   it('keeps the session open when progress cannot be saved', async () => {
     ctx.state.settings.motion = 'off';
@@ -159,7 +159,11 @@ describe('learning flow', () => {
     const map = new MapView(app);
     draw(map, 80, 24);
     const at = (): number => (map as unknown as { selected: number }).selected;
-    for (const name of ['right', 'right', 'right', 'down', 'left', 'left', 'left', 'down', 'right', 'right', 'right', 'down', 'left']) await map.key(key(name));
+    await map.key(key('left'));
+    expect(at()).toBe(0);
+    await map.key(key('down'));
+    expect(at()).toBe(4);
+    for (let i = 0; i < 20; i++) await map.key(key('right'));
     expect(at()).toBe(modules.length);
   });
 });
